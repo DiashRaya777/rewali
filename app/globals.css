@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-surface text-ink font-sans; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-maroon-600; }
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+}
+@layer components {
+  .card { @apply bg-white rounded-2xl shadow-card border border-surface-line/60; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-maroon-600 text-white shadow-[0_6px_14px_rgba(155,28,28,.25)] hover:bg-maroon-700; }
+  .btn-dark { @apply btn bg-maroon-800 text-white hover:bg-maroon-900; }
+  .btn-soft { @apply btn bg-maroon-100 text-maroon-700 hover:bg-maroon-200; }
+  .btn-ghost { @apply btn bg-surface-tint text-ink-soft hover:bg-surface-line; }
+  .btn-outline { @apply btn border border-maroon-600 text-maroon-600 bg-white hover:bg-maroon-50; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+  .input { @apply w-full rounded-xl border border-surface-line bg-[#f8f9fc] px-3.5 py-2.5 text-sm placeholder:text-ink-mute focus:border-maroon-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-200; }
+  .label { @apply mb-1.5 block text-xs font-bold tracking-wide text-ink; }
+  .field-error { @apply mt-1 text-xs font-medium text-maroon-600; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold; }
+  .tab { @apply rounded-full px-4 py-2 text-sm font-semibold text-ink-soft transition hover:bg-surface-tint; }
+  .tab-active { @apply bg-maroon-700 text-white hover:bg-maroon-700; }
+}
